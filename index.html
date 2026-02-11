@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Valentine</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      padding-top: 50px;
+      background: #ffe0e6;
+    }
+
+    button {
+      padding: 12px 24px;
+      margin: 10px;
+      font-size: 18px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    .yes {
+      background-color: #00c3ff;
+      color: black;
+    }
+
+    .no {
+      background-color: #ff4b5c;
+      color: white;
+    }
+
+    img {
+      width: 250px;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+
+<body>
+
+<img id="gif" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExdjVjbTdxbnk3MjJhdW1zcHFqd3VvMzh1YjZoZWwyZjRjc3ZxNjNkdyZlcD12MV9zdGlja2Vyc19zZWFyY2gmY3Q9cw/jy0lZkgmsSdY5q8JkF/giphy.gif">
+
+<h1 id="question">Will you be my Valentine? 💌</h1>
+
+<button class="yes" id="yesBtn" onclick="yes()">Yes</button>
+<button class="no" onclick="no()">No</button>
+
+<script>
+let noClicks = 0;
+const yesBtn = document.getElementById("yesBtn");
+
+const phrases = [
+  "Why did you click no 🙂",
+  "So you hate me",
+  "Click again and see what happens",
+  "You owe me starbucks"
+];
+
+function yes() {
+  document.getElementById("question").innerText = "Yay!! ♥️";
+  document.getElementById("gif").src =
+    "https://media.giphy.com/media/7B3s1vS8VjQAAAAC/toothless-dancing.gif";
+  yesBtn.style.transform = "scale(1.2)"; // optional effect when YES is clicked
+}
+
+function no() {
+  noClicks++;
+  document.querySelectorAll(".no")[0].innerText =
+    phrases[Math.min(noClicks - 1, phrases.length - 1)];
+
+  // Make YES button grow
+  const newSize = 1 + noClicks * 0.2; // increase 20% per NO click
+  yesBtn.style.transform = `scale(${newSize})`;
+}
+</script>
+
+</body>
+</html>
