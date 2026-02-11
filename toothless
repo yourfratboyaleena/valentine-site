@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Valentine</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      padding-top: 50px;
+    }
+    button {
+      padding: 10px 20px;
+      margin: 10px;
+      font-size: 18px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+<https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExdjVjbTdxbnk3MjJhdW1zcHFqd3VvMzh1YjZoZWwyZjRjc3ZxNjNkdyZlcD12MV9zdGlja2Vyc19zZWFyY2gmY3Q9cw/jy0lZkgmsSdY5q8JkF/giphy.gif">
+
+<h1 id="question">Will you be my Valentine? 💌</h1>
+
+<button onclick="yes()">Yes</button>
+<button onclick="no()">No</button>
+
+<script>
+let noClicks = 0;
+
+const phrases = [
+  "Why did you click no 🙂",
+  "So you hate me",
+  "Click again and see what happens",
+  "You owe me starbucks"
+];
+
+function yes() {
+  document.getElementById("question").innerText = "Yay!! ♥️";
+  document.getElementById("gif").src =
+    ";
+}
+
+function no() {
+  noClicks++;
+  document.querySelectorAll("button")[1].innerText =
+    phrases[Math.min(noClicks - 1, phrases.length - 1)];
+}
+</script>
+
+</body>
+</html>
